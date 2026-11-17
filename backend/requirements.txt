@@ -1,0 +1,14 @@
+# --extra-index-url https://download.pytorch.org/whl/cpu
+# torch
+# transformers
+# accelerate
+# fastapi
+# uvicorn[standard]
+# psutil
+
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python
+huggingface-hub
+fastapi
+uvicorn[standard]
+psutil
