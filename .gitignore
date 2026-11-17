@@ -1,0 +1,56 @@
+
+# 1. Model LLM & Cache Hugging Face (Ukuran Besar)
+*.gguf
+*.bin
+*.safetensors
+models/
+hf_cache/
+.cache/
+
+# 2. Database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/
+data/
+
+# 3. Environment
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# 4. Backend Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 5. Frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# 6. Logs, IDE (VS Code) & OS (Windows)
+*.log
+logs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
