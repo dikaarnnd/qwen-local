@@ -26,6 +26,7 @@ export interface ChatLog {
   model_name?: string;
   prompt: string;
   response: string;
+  thinking?: string | null;
   ttft_ms: number;
   tps: number;
   total_latency_ms: number;

@@ -5,7 +5,7 @@ interface Props {
   logs: ChatLog[];
 }
 
-export function MetricsOverview({ stats, logs }: Props) {
+export function MetricsOverviewPage({ stats, logs }: Props) {
   const recent = [...logs].slice(0, 20).reverse();
   const maxTps = Math.max(...recent.map((l) => l.tps), 10);
   const maxTtft = Math.max(...recent.map((l) => l.ttft_ms), 1000);
@@ -28,12 +28,12 @@ export function MetricsOverview({ stats, logs }: Props) {
     <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-b border-white/8 divide-y lg:divide-y-0 divide-x divide-white/8">
       {/* 1. AVG TTFT */}
       <div className="relative px-5 py-4 flex flex-col justify-between min-h-27">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#FBBF24]">
           AVG TTFT
         </span>
-        <div className="my-1.5 font-mono text-2xl font-semibold text-white">
+        <div className="my-1.5 font-mono text-2xl font-semibold text-[#FBBF24]">
           {stats ? `${stats.avg_ttft_ms}` : '-'}
-          {stats && <span className="text-xs font-normal text-zinc-400 ml-1">ms</span>}
+          {stats && <span className="text-xs font-normal ml-1">ms</span>}
         </div>
         <div className="text-[11px] font-mono text-zinc-500">Prompt prefill</div>
         {recent.length > 1 && (
@@ -46,7 +46,7 @@ export function MetricsOverview({ stats, logs }: Props) {
       {/* 2. AVG SPEED (TPS) */}
       <div className="relative px-5 py-4 flex flex-col justify-between min-h-27">
         <span className="text-[10px] font-mono uppercase tracking-wider text-[#00FF99]">
-          • AVG SPEED (TPS)
+          AVG SPEED (TPS)
         </span>
         <div className="my-1.5 font-mono text-2xl font-semibold text-[#00FF99]">
           {stats ? `${stats.avg_tps}` : '-'}
