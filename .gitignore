@@ -21,6 +21,7 @@ data/
 .env.*
 !.env.example
 docker-compose.override.yml
+*.txt
 
 # 4. Backend Python & Virtual Environment
 __pycache__/

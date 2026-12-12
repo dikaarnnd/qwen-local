@@ -51,7 +51,7 @@ export function PlaygroundControls({
             <PanelLeft className="w-3.5 h-3.5" />
             <span>CHATS</span>
           </button>
-          <div className="flex items-center gap-2">
+          {/* <div className="flex items-center gap-2">
             <span className="text-zinc-500">MODEL:</span>
             <select
               value={modelRole}
@@ -75,22 +75,7 @@ export function PlaygroundControls({
             title="Aktifkan penalaran <think> (khusus Qwen 3.5 4B)"
           >
             THINKING: {enableThinking && modelRole === 'primary' ? 'ON' : 'OFF'}
-          </button>
-
-          <div className="flex items-center gap-2">
-            <span className="text-zinc-500">MEMORY:</span>
-            <select
-              value={memoryTurns}
-              onChange={(e) => onMemoryTurnsChange(Number(e.target.value))}
-              className="bg-[#27272C] border border-white/10 px-2 py-1 text-zinc-200 focus:outline-none focus:border-[#00FF99] cursor-pointer"
-            >
-              <option value={0}>OFF</option>
-              <option value={3}>3 TURNS</option>
-              <option value={5}>5 TURNS</option>
-              <option value={8}>8 TURNS</option>
-              <option value={10}>10 TURNS</option>
-            </select>
-          </div>
+          </button> */}
         </div>
 
         <button
@@ -108,7 +93,7 @@ export function PlaygroundControls({
       </div>
 
       {showParams && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 px-5 py-3 bg-[#27272C] border-b border-white/8 text-xs font-mono">
+        <div className="flex flex-col gap-3 px-5 py-3 bg-[#27272C] border-b border-white/8 text-xs font-mono">
           <div className="md:col-span-3">
             <label className="block text-[10px] text-zinc-400 uppercase mb-1">System Prompt</label>
             <input
@@ -117,46 +102,62 @@ export function PlaygroundControls({
               className="w-full bg-[#1C1C22] border border-white/10 px-2.5 py-1.5 text-zinc-200 font-sans focus:outline-none focus:border-[#00FF99]"
             />
           </div>
-          <div>
-            <label className="block text-[10px] text-zinc-400 uppercase mb-1">
-              Temperature: {temperature}
-            </label>
-            <input
-              type="range"
-              min="0"
-              max="1.5"
-              step="0.1"
-              value={temperature}
-              onChange={(e) => onTemperatureChange(parseFloat(e.target.value))}
-              className="w-full accent-[#00FF99]"
-            />
-          </div>
-          <div>
-            <label className="block text-[10px] text-zinc-400 uppercase mb-1">
-              Top-P: {topP}
-            </label>
-            <input
-              type="range"
-              min="0.1"
-              max="1"
-              step="0.05"
-              value={topP}
-              onChange={(e) => onTopPChange(parseFloat(e.target.value))}
-              className="w-full accent-[#00FF99]"
-            />
-          </div>
-          <div>
-            <label className="block text-[10px] text-zinc-400 uppercase mb-1">Max Tokens</label>
-            <select
-              value={maxTokens}
-              onChange={(e) => onMaxTokensChange(Number(e.target.value))}
-              className="w-full bg-[#1C1C22] border border-white/10 px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-[#00FF99] cursor-pointer"
-            >
-              <option value={256}>Low (256)</option>
-              <option value={512}>Medium (512)</option>
-              <option value={1024}>High (1024)</option>
-              <option value={4096}>Max (4096)</option>
-            </select>
+          <div className='flex flex-col md:flex-row justify-between items-center w-full gap-2'>
+            <div className='flex flex-col w-full'>
+              <label className="block text-[10px] text-zinc-400 uppercase mb-1">
+                Temp.: {temperature}
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="1.5"
+                step="0.1"
+                value={temperature}
+                onChange={(e) => onTemperatureChange(parseFloat(e.target.value))}
+                className="w-full accent-[#00FF99]"
+              />
+            </div>
+            <div className='flex flex-col w-full'>
+              <label className="block text-[10px] text-zinc-400 uppercase mb-1">
+                Top-P: {topP}
+              </label>
+              <input
+                type="range"
+                min="0.1"
+                max="1"
+                step="0.05"
+                value={topP}
+                onChange={(e) => onTopPChange(parseFloat(e.target.value))}
+                className="w-full accent-[#00FF99]"
+              />
+            </div>
+            <div className='flex flex-col w-full'>
+              <label className="block text-[10px] text-zinc-400 uppercase mb-1">Max Tokens</label>
+              <select
+                value={maxTokens}
+                onChange={(e) => onMaxTokensChange(Number(e.target.value))}
+                className="bg-[#1C1C22] border border-white/10 px-2 py-1 text-zinc-200 focus:outline-none focus:border-[#00FF99] cursor-pointer"
+              >
+                <option value={256}>Low (256)</option>
+                <option value={512}>Medium (512)</option>
+                <option value={1024}>High (1024)</option>
+                <option value={4096}>Max (4096)</option>
+              </select>
+            </div>
+            <div className="flex flex-col w-full">
+              <span className="text-zinc-500">MEMORY:</span>
+              <select
+                value={memoryTurns}
+                onChange={(e) => onMemoryTurnsChange(Number(e.target.value))}
+                className="bg-[#27272C] border border-white/10 px-2 py-1 text-zinc-200 focus:outline-none focus:border-[#00FF99] cursor-pointer"
+              >
+                <option value={0}>OFF</option>
+                <option value={3}>3 TURNS</option>
+                <option value={5}>5 TURNS</option>
+                <option value={8}>8 TURNS</option>
+                <option value={10}>10 TURNS</option>
+              </select>
+            </div>
           </div>
         </div>
       )}

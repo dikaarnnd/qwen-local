@@ -289,6 +289,9 @@ export function PromptPlayground({ apiBase, logs, onSuccess, onRate, onDelete, o
             onSubmit={submitPrompt}
             loading={loading}
             modelRole={modelRole}
+            onModelRoleChange={setModelRole}
+            enableThinking={enableThinking}
+            onToggleThinking={() => setEnableThinking((prev) => !prev)}
           />
         </div>
       </div>
