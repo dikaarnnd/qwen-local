@@ -65,10 +65,10 @@ export function MessageList({ messages, streamingMessage, loading, onRate, onDel
       {isEmpty ? (
         <div className="h-full flex flex-col items-center justify-center text-center">
           <p className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-            READY FOR LOCAL INFERENCE
+            QWEN 3.5
           </p>
           <p className="text-xs text-zinc-600 mt-1">
-            Ketik pesan di bawah untuk memulai sesi percakapan baru.
+            A local AI inference platform that runs Qwen 3.5 4B and 2B models directly on-device, enabling fast, private, and cost-efficient AI interactions.
           </p>
         </div>
       ) : (

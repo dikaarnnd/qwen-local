@@ -61,9 +61,10 @@ export function PromptComposer({
             value={prompt}
             onChange={(e) => onPromptChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={`Kirim pesan ke ${
-              modelRole === 'primary' ? 'Qwen 3.5 4B' : 'Qwen 3.5 2B'
-            }... (Enter untuk kirim, Shift+Enter baris baru)`}
+            // placeholder={`Kirim pesan ke ${
+            //   modelRole === 'primary' ? 'Qwen 3.5 4B' : 'Qwen 3.5 2B'
+            // }... (Enter untuk kirim, Shift+Enter baris baru)`}
+            placeholder='Tanyakan sesuatu...'
             disabled={loading}
             className={`flex-1 w-full px-3 py-2.25 bg-transparent text-sm leading-5 text-zinc-100 placeholder-zinc-500 resize-none focus:outline-none wrap-break-word ${
               isOverflowing ? 'overflow-y-auto' : 'overflow-y-hidden'

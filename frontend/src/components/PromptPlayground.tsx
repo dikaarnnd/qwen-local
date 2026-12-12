@@ -237,7 +237,7 @@ export function PromptPlayground({ apiBase, logs, onSuccess, onRate, onDelete, o
 
   return (
     <section className="border-b border-white/8">
-      <div className="grid grid-cols-1 lg:grid-cols-5">
+      <div className="grid grid-cols-1 lg:grid-cols-5 pb-5 lg:pb-0">
         <SessionSidebar
           sessions={sessions}
           activeSessionId={activeSessionId}
@@ -250,7 +250,7 @@ export function PromptPlayground({ apiBase, logs, onSuccess, onRate, onDelete, o
           onDeleteSession={handleDeleteSession}
         />
 
-        <div className="col-span-4 flex flex-col max-h-screen">
+        <div className="col-span-4 flex flex-col h-screen">
           <PlaygroundControls
             modelRole={modelRole}
             onModelRoleChange={setModelRole}

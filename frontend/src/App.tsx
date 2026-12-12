@@ -6,7 +6,6 @@ import gsap from 'gsap';
 
 // pages
 import { MetricsOverviewPage } from './pages/MetricsOverviewPage';
-import BlankPage from './pages/BlankPage';
 
 const API_BASE = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
 
